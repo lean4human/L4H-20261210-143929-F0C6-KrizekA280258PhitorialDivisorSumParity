@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m equal to one, the inclusive interval retains the single factor one. For m greater than one its upper endpoint fails the coprimality filter.",
+      "clause": "phitorial",
+      "conclusion": "The finite product is the phitorial P(m) of the assumptions and the A001783 value named by the original sequence definition.",
+      "definitions": "Finset.Icc includes both endpoints. Nat.Coprime imposes gcd equal to one, and each retained integer contributes itself as a factor.",
+      "dependencies": "The Lean fragment uses Mathlib natural coprimality, a finite closed interval, and the product of the selected factors.",
+      "hypotheses": "The source uses positive phitorial inputs. Positive divisors supply exactly those inputs when the divisor sum is used at a positive index.",
+      "nonvacuity": "The factor one is present for every positive m. At m equal to three, the retained positive factors are one and two, as in the OEIS example.",
+      "quantifiers": "The product defines one natural value for each positive input m. Its index ranges over the integers from one through m that are coprime to m.",
+      "scope_and_credit": "This clause transcribes A001783 as used in the A280258 NAME field. Krizek is credited for the A280258 entry and its parity conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one, the sum contains only the phitorial of one. Index zero is outside the characterization by its explicit positivity hypothesis.",
+      "clause": "divisor-sum",
+      "conclusion": "The sum is precisely a(n) in the OEIS NAME and FORMULA. The same value is the argument of Odd in the frozen target.",
+      "definitions": "The natural divisor finset is the indexing set. The summand at each divisor is the phitorial from the preceding definition.",
+      "dependencies": "The source formula calls A001783 for each divisor. The Lean sum implements it using the defined phitorial and Mathlib natural divisors.",
+      "hypotheses": "Index positivity gives the finite set of positive divisors in the source reading and guarantees positive inputs to the phitorial.",
+      "nonvacuity": "Each positive natural has one as a divisor. At index six the source illustrates the sum on the four divisors one, two, three and six.",
+      "quantifiers": "For each positive sequence index n, the sum ranges over its positive divisors and counts each divisor once.",
+      "scope_and_credit": "This clause implements the A280258 sequence definition. The prime-valued observations in the next comment are outside this parity claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Input one is the least admissible phitorial input. The example at index six also uses this value for the divisor one.",
+      "clause": "unit-boundary",
+      "conclusion": "The singleton product gives the displayed normalization P(1) equal to one, as used by the first sequence term.",
+      "definitions": "With m equal to one, the finite interval is a singleton and the retained factor is one by coprimality of one with itself.",
+      "dependencies": "This boundary identity uses the same inclusive interval, coprimality and finite product that define the phitorial in Lean.",
+      "hypotheses": "The input one is positive and satisfies the defining coprimality test, so the phitorial conditions apply directly.",
+      "nonvacuity": "The singleton contains the factor one. The source example lists its totatives as the singleton set containing one.",
+      "quantifiers": "The assumption singles out the specific input m equal to one. It follows by specializing the phitorial definition to that input.",
+      "scope_and_credit": "The unit value follows from A001783 and appears in the A280258 example. It serves as a boundary reading of the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one, the twice-square witness is impossible and the sum is one. At n equal to two, the witness k equals one and the sum is two.",
+      "clause": "parity-characterization",
+      "conclusion": "Oddness holds exactly when the twice-square witness is absent. Natural parity yields evenness exactly when the witness exists, accounting for both parts of the comment.",
+      "definitions": "Odd measures the parity of the natural divisor sum. A001105 supplies the twice-square class, and A183300 supplies its complement among positive integers.",
+      "dependencies": "The reading depends on the finite product and sum definitions and on odd and even being complementary for natural values.",
+      "hypotheses": "The OEIS offset and comment give positive indices. In Lean the implication has the same range, and positivity rules out the zero witness.",
+      "nonvacuity": "Both source index classes have positive members. The indices one and two witness the complement class and the twice-square class respectively.",
+      "quantifiers": "The universal natural index n is restricted by 0 < n. The natural witness k in the existential is positive whenever n equals twice its square.",
+      "scope_and_credit": "The clause covers the whole first-comment conjecture attributed to Krizek in the fixed dossier. The later TrureTuring result proves this full positive-natural biconditional.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4430e3fc9c911ee39c3cdf0a9244cab10aa6c5515980120a0b9cf5aada89b06d",
+  "repository": "lean4human/L4H-20261210-143929-F0C6-KrizekA280258PhitorialDivisorSumParity",
+  "reviewer_operation": "site-review-auhHwoixNvjOvX0qM5_hivMIJwtpd5ZPdlyCdWlX7hs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the A280258 NAME, OFFSET, both COMMENTS, FORMULA, EXAMPLE, CROSSREFS and AUTHOR sections with the frozen README and Target.lean. The first comment uses A183300 for the positive indices off twice a square and A001105 for twice-square indices. Together the two parity assertions make one characterization. The second comment records a finite observation about prime values. The definition and the unit boundary are supported by the named phitorial sequence and the worked example. The fixed TrureTuring result proves the full stated characterization.",
+  "source_digest": "7ceb27ce937fd373cd97129729874448895aae46f9d90359c9440657b9343290",
+  "target_id": "proposition"
+}
