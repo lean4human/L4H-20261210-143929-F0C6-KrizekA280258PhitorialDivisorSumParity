@@ -24,6 +24,30 @@
           "value": "该猜想只需判断下标是否为某个平方数的两倍，即可确定数列的所有偶数项。"
         }
       },
+      "review": {
+        "boundary_cases": "At input one the product contains the factor one, and the divisor sum for index one is one. At index two the witness is one. A zero witness would require index zero, outside the source domain.",
+        "correspondence": {
+          "conclusion": "The target gives oddness exactly when there is no twice-square witness. Odd and even are complementary for natural values, so this gives both parity directions in the comment.",
+          "correspondence": "The inclusive coprime product, positive-divisor sum, positive-index restriction and oddness biconditional correspond respectively to the two definitions, the OEIS offset and the first comment.",
+          "definitions": "The NAME and FORMULA specify a sum of A001783 values over divisors. A001783 is the product of the integers from one through the input that are relatively prime to it.",
+          "hypotheses": "The sole hypothesis on the quantified sequence index is positivity. A natural witness of the twice-square form is positive automatically at a positive index.",
+          "reviewer": "site-review-auhHwoixNvjOvX0qM5_hivMIJwtpd5ZPdlyCdWlX7hs",
+          "scope": "The two parts of the first comment form the single parity characterization. The next comment reports prime-valued terms through a finite cutoff. The cross-references identify the defining sequences and associated partial sums and products.",
+          "source_statement": "The first COMMENTS entry of OEIS A280258 asserts oddness on A183300 and evenness on A001105. These are complementary classes among the positive indices given by OFFSET."
+        },
+        "dependencies": "The transcription uses Mathlib finite intervals, natural coprimality, positive divisors, finite products and sums, and natural parity. The later TrureTuring proof is credited as a separate fixed declaration.",
+        "domains": "The Lean objects and index variables take values in the natural numbers. Positivity excludes index zero, and the divisor finset supplies the positive divisors of each admissible index.",
+        "evidence": {
+          "audit_sha256": "4d50b468a31698cfa5e9f95b9e0a7590d5b7ff964d698189f9e4913bbef48f93",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4430e3fc9c911ee39c3cdf0a9244cab10aa6c5515980120a0b9cf5aada89b06d"
+        },
+        "nonvacuity": "The hypothesis holds at index one and index two. Index one lies outside the twice-square class and index two lies in it, so the statement addresses both classes.",
+        "preparer": "site-publication-9b66fafae12122835070273ed0fc47acf5c73684",
+        "reviewer": "site-review-auhHwoixNvjOvX0qM5_hivMIJwtpd5ZPdlyCdWlX7hs",
+        "source_sha256": "7ceb27ce937fd373cd97129729874448895aae46f9d90359c9440657b9343290",
+        "target_digest": "8136cbdcaf3d6efa015b84e4f3387b690565c8af3566bc343406d0f06b5ed42c"
+      },
       "source": {
         "authors": [
           "Jaroslav Krizek"
@@ -34,7 +58,7 @@
         "revision": "9b66fafae12122835070273ed0fc47acf5c73684",
         "sha256": "7ceb27ce937fd373cd97129729874448895aae46f9d90359c9440657b9343290"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8136cbdcaf3d6efa015b84e4f3387b690565c8af3566bc343406d0f06b5ed42c"
     }
   }

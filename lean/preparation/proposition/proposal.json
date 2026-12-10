@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "P(m)=\\prod_{\\substack{1\\le j\\le m\\\\\\gcd(j,m)=1}} j,",
+      "id": "phitorial",
+      "lean_fragment": "∏ k ∈ Finset.Icc 1 m with Nat.Coprime k m, k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)=\\sum_{d\\mid n} P(d).",
+      "id": "divisor-sum",
+      "lean_fragment": "∑ d ∈ n.divisors, krizekPhitorial d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In particular, $P(1)=1$.",
+      "id": "unit-boundary",
+      "lean_fragment": "∏ k ∈ Finset.Icc 1 m with Nat.Coprime k m, k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$, is $a(n)$ even when $n=2k^2$ for some positive integer $k$ and odd otherwise?",
+      "id": "parity-characterization",
+      "lean_fragment": "∀ n : ℕ, 0 < n → (Odd (krizekPhitorialDivisorSum n) ↔ ¬ ∃ k : ℕ, n = 2 * k ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9b66fafae12122835070273ed0fc47acf5c73684",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the conjecture for all positive natural indices. It defines the phitorial as a finite coprime product and the sequence as a sum over positive divisors, then expresses the odd class as the complement of the twice-square class.",
+      "credit": "The OEIS author field credits Jaroslav Krizek with the sequence entry and dates the entry January 1, 2017. The fixed TrureTuring dossier attributes the first-comment conjecture to him. TrureTuring contributors proved the full parity characterization in the fixed result declaration.",
+      "motivation": "OEIS A280258 asks how the parity of a divisor sum is determined by its index. The conjecture singles out exactly the twice-square indices as the even class.",
+      "statement": "For every positive integer $n$, is $a(n)$ even when $n=2k^2$ for some positive integer $k$ and odd otherwise?",
+      "title": "Krizek’s OEIS A280258 conjecture on the parity of phitorial divisor sums"
+    },
+    "zh": {
+      "contribution": "Lean 用互素数的有限乘积定义互素阶乘，再对正因子求和。目标对所有正整数下标给出奇偶性刻画，把奇数项对应到两倍平方数以外的下标。",
+      "credit": "OEIS 作者栏将数列条目归于 Jaroslav Krizek，条目日期为 2017 年 1 月 1 日。固定档案将首条评论中的猜想归于他。固定声明 result 中的完整证明归功于 TrureTuring 贡献者。",
+      "motivation": "OEIS A280258 研究因子和的奇偶性能否直接由下标判别。猜想断言偶数项的下标恰为平方数的两倍。",
+      "statement": "对每个正整数 $n$，若存在正整数 $k$ 使 $n=2k^2$，则 $a(n)$ 为偶数，否则 $a(n)$ 为奇数。这个猜想是否成立？",
+      "title": "Krizek 的 OEIS A280258 互素阶乘因子和奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-143929-F0C6-KrizekA280258PhitorialDivisorSumParity",
+  "review_scope": {
+    "boundary_cases": "At input one the product contains the factor one, and the divisor sum for index one is one. At index two the witness is one. A zero witness would require index zero, outside the source domain.",
+    "correspondence": {
+      "conclusion": "The target gives oddness exactly when there is no twice-square witness. Odd and even are complementary for natural values, so this gives both parity directions in the comment.",
+      "correspondence": "The inclusive coprime product, positive-divisor sum, positive-index restriction and oddness biconditional correspond respectively to the two definitions, the OEIS offset and the first comment.",
+      "definitions": "The NAME and FORMULA specify a sum of A001783 values over divisors. A001783 is the product of the integers from one through the input that are relatively prime to it.",
+      "hypotheses": "The sole hypothesis on the quantified sequence index is positivity. A natural witness of the twice-square form is positive automatically at a positive index.",
+      "reviewer": "site-review-auhHwoixNvjOvX0qM5_hivMIJwtpd5ZPdlyCdWlX7hs",
+      "scope": "The two parts of the first comment form the single parity characterization. The next comment reports prime-valued terms through a finite cutoff. The cross-references identify the defining sequences and associated partial sums and products.",
+      "source_statement": "The first COMMENTS entry of OEIS A280258 asserts oddness on A183300 and evenness on A001105. These are complementary classes among the positive indices given by OFFSET."
+    },
+    "dependencies": "The transcription uses Mathlib finite intervals, natural coprimality, positive divisors, finite products and sums, and natural parity. The later TrureTuring proof is credited as a separate fixed declaration.",
+    "domains": "The Lean objects and index variables take values in the natural numbers. Positivity excludes index zero, and the divisor finset supplies the positive divisors of each admissible index.",
+    "nonvacuity": "The hypothesis holds at index one and index two. Index one lies outside the twice-square class and index two lies in it, so the statement addresses both classes.",
+    "preparer": "site-publication-9b66fafae12122835070273ed0fc47acf5c73684",
+    "reviewer": "site-review-auhHwoixNvjOvX0qM5_hivMIJwtpd5ZPdlyCdWlX7hs",
+    "source_sha256": "7ceb27ce937fd373cd97129729874448895aae46f9d90359c9440657b9343290",
+    "target_digest": "8136cbdcaf3d6efa015b84e4f3387b690565c8af3566bc343406d0f06b5ed42c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jaroslav Krizek"
+    ],
+    "locator": "A280258, first comment in COMMENTS (%C), beginning “Conjecture: a(n) is odd for numbers in A183300”. NAME (%N) and FORMULA (%F) define the sequence. OFFSET (%O) starts at 1.",
+    "path": "README.md",
+    "prior_credit": "OEIS credits Jaroslav Krizek with A280258, and the fixed TrureTuring dossier attributes the conjecture in its first comment to him. The fixed TrureTuring declaration proves the full parity characterization for all positive integers.",
+    "revision": "9b66fafae12122835070273ed0fc47acf5c73684",
+    "sha256": "7ceb27ce937fd373cd97129729874448895aae46f9d90359c9440657b9343290"
+  },
+  "source_digest": "7ceb27ce937fd373cd97129729874448895aae46f9d90359c9440657b9343290",
+  "sources": {
+    "README.md": {
+      "sha256": "7ceb27ce937fd373cd97129729874448895aae46f9d90359c9440657b9343290"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Finset\n\ndef krizekPhitorial (m : ℕ) : ℕ :=\n  ∏ k ∈ Finset.Icc 1 m with Nat.Coprime k m, k\n\ndef krizekPhitorialDivisorSum (n : ℕ) : ℕ :=\n  ∑ d ∈ n.divisors, krizekPhitorial d\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → (Odd (krizekPhitorialDivisorSum n) ↔ ¬ ∃ k : ℕ, n = 2 * k ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "8136cbdcaf3d6efa015b84e4f3387b690565c8af3566bc343406d0f06b5ed42c"
+  },
+  "target_id": "proposition"
+}
