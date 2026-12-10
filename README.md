@@ -1,3 +1,27 @@
+# Krizek’s OEIS A280258 conjecture on the parity of phitorial divisor sums
+
+## Original statement
+
+For every positive integer $n$, is $a(n)$ even when $n=2k^2$ for some positive integer $k$ and odd otherwise?
+
+## Source or original work
+
+Jaroslav Krizek, The On-Line Encyclopedia of Integer Sequences, A280258, first comment. The entry’s author field is dated January 1, 2017.
+
+## Definitions and assumptions
+
+For each positive integer $m$, let $P(m)$ be the phitorial of $m$, the product of the positive integers up to $m$ that are coprime to $m$. For each positive integer $n$, let $a(n)$ be the sum of the phitorials of its positive divisors.
+
+$$
+P(m)=\prod_{\substack{1\le j\le m\\\gcd(j,m)=1}} j,
+\qquad
+a(n)=\sum_{d\mid n} P(d).
+$$
+
+In particular, $P(1)=1$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
